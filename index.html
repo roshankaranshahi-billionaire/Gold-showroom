@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aaradhya Gold & Jewels | Timeless Luxury</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Announcement Bar -->
+  <div class="top-bar">
+    ✨ Demo Showroom Edition — All prices & specifications shown are illustrative demo values.
+  </div>
+
+  <!-- Header & Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand">
+        <span class="brand-name">Aaradhya</span>
+        <span class="brand-sub">GOLD &amp; JEWELS</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#collections">Collections</a>
+        <a href="#carousels">Trending</a>
+        <a href="#gallery">All Jewellery</a>
+        <a href="#showcases">Bridal &amp; Festive</a>
+        <a href="#about">About Us</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="search-wrap">
+          <input type="text" id="searchInput" placeholder="Search rings, haram..." aria-label="Search jewellery" />
+        </div>
+        <button class="icon-btn" id="openWishlistBtn" title="Wishlist" aria-label="Open Wishlist">
+          ♡ <span class="badge" id="wishlistCount">0</span>
+        </button>
+        <button class="icon-btn" id="openCartBtn" title="Demo Cart" aria-label="Open Cart">
+          🛍 <span class="badge" id="cartCount">0</span>
+        </button>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Slider -->
+  <section id="home" class="hero">
+    <div class="hero-slides" id="heroSlides"></div>
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <span class="hero-pill">BIS Hallmarked • Handcrafted Heritage</span>
+      <h1 id="heroTitle">Elegance That Lasts Forever</h1>
+      <p id="heroSubtitle">Discover the Art of Timeless Gold Jewellery</p>
+      <div class="hero-btns">
+        <a href="#collections" class="btn btn-primary">Explore Collection</a>
+        <a href="#gallery" class="btn btn-outline">Shop Now</a>
+      </div>
+    </div>
+    <div class="hero-dots" id="heroDots"></div>
+  </section>
+
+  <!-- 12 Categories Grid -->
+  <section id="collections" class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Curated Craftsmanship</span>
+        <h2>Jewellery Collections</h2>
+        <p>Explore 12 signature categories tailored for bridal grandeur, Maharashtrian heritage, and everyday grace.</p>
+      </div>
+      <div class="categories-grid" id="categoriesGrid"></div>
+    </div>
+  </section>
+
+  <!-- Horizontal Product Carousels -->
+  <section id="carousels" class="section section-blush">
+    <div class="container">
+      <!-- Carousel 1: Trending Gold Rings -->
+      <div class="carousel-block">
+        <div class="carousel-head">
+          <div>
+            <span class="eyebrow">Handpicked Favourites</span>
+            <h3>Trending Gold Rings</h3>
+          </div>
+          <div class="carousel-arrows">
+            <button class="arrow-btn" data-target="carouselRings" data-dir="-1" aria-label="Scroll left">‹</button>
+            <button class="arrow-btn" data-target="carouselRings" data-dir="1" aria-label="Scroll right">›</button>
+          </div>
+        </div>
+        <div class="carousel-track" id="carouselRings"></div>
+      </div>
+
+      <!-- Carousel 2: Bridal Collection -->
+      <div class="carousel-block">
+        <div class="carousel-head">
+          <div>
+            <span class="eyebrow">Royal Trousseau</span>
+            <h3>Bridal Collection</h3>
+          </div>
+          <div class="carousel-arrows">
+            <button class="arrow-btn" data-target="carouselBridal" data-dir="-1" aria-label="Scroll left">‹</button>
+            <button class="arrow-btn" data-target="carouselBridal" data-dir="1" aria-label="Scroll right">›</button>
+          </div>
+        </div>
+        <div class="carousel-track" id="carouselBridal"></div>
+      </div>
+
+      <!-- Carousel 3: Mangalsutra Collection -->
+      <div class="carousel-block">
+        <div class="carousel-head">
+          <div>
+            <span class="eyebrow">Sacred Elegance</span>
+            <h3>Mangalsutra Collection</h3>
+          </div>
+          <div class="carousel-arrows">
+            <button class="arrow-btn" data-target="carouselMangalsutra" data-dir="-1" aria-label="Scroll left">‹</button>
+            <button class="arrow-btn" data-target="carouselMangalsutra" data-dir="1" aria-label="Scroll right">›</button>
+          </div>
+        </div>
+        <div class="carousel-track" id="carouselMangalsutra"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dynamic 30-Product Gallery -->
+  <section id="gallery" class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Demo Catalogue • 30 Designs</span>
+        <h2>Signature Gold Gallery</h2>
+        <p>Filter by category or search by name. All products are powered by one central array in <code>app.js</code>.</p>
+      </div>
+
+      <div class="filter-bar" id="filterBar"></div>
+      <div class="products-grid" id="productsGrid"></div>
+      <p class="empty-state hidden" id="emptyState">No jewellery pieces match your search. Try another keyword or category.</p>
+    </div>
+  </section>
+
+  <!-- 6 Special Editorial Showcases -->
+  <section id="showcases" class="section section-cream">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Curated Edits</span>
+        <h2>Special Showcases</h2>
+      </div>
+      <div class="showcases-grid" id="showcasesGrid"></div>
+    </div>
+  </section>
+
+  <!-- About Us -->
+  <section id="about" class="section">
+    <div class="container about-grid">
+      <div class="about-image">
+        <img src="https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?auto=format&fit=crop&w=900&q=80" alt="Gold jewellery craftsmanship" />
+      </div>
+      <div class="about-text">
+        <span class="eyebrow">Our Heritage</span>
+        <h2>Crafted with Purity, Worn with Pride</h2>
+        <p>
+          Welcome to <strong>Aaradhya Gold &amp; Jewels</strong> (Demo Showroom). For generations, our master karigars have blended timeless Indian heritage with contemporary minimalism—creating ornaments that celebrate weddings, festivals, and everyday milestones.
+        </p>
+        <p>
+          Replace this image and showroom text with your client's actual boutique story, showroom interior photographs, and BIS hallmark certification details.
+        </p>
+        <div class="trust-pills">
+          <div><strong>100%</strong><span>BIS Hallmarked (Demo)</span></div>
+          <div><strong>30+</strong><span>Demo Designs Ready</span></div>
+          <div><strong>Easy</strong><span>Image Replacement</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand">
+          <span class="brand-name">Aaradhya</span>
+          <span class="brand-sub">GOLD &amp; JEWELS</span>
+        </div>
+        <p class="footer-note">Luxury Indian gold jewellery showroom demo. Replace demo images and WhatsApp number in <code>app.js</code> for live deployment.</p>
+      </div>
+      <div>
+        <h4>Collections</h4>
+        <ul>
+          <li><a href="#gallery" data-quickfilter="Rings">Gold Rings</a></li>
+          <li><a href="#gallery" data-quickfilter="Mangalsutra">Mangalsutra</a></li>
+          <li><a href="#gallery" data-quickfilter="Bridal Necklaces">Bridal Necklaces</a></li>
+          <li><a href="#gallery" data-quickfilter="Harams">Gold Harams</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#showcases">Festival Special</a></li>
+          <li><a href="#carousels">Trending Designs</a></li>
+          <li><a href="#gallery">All 30 Designs</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact Showroom</h4>
+        <p>📍 Shop No. 12, Heritage Plaza, Main Market Road (Placeholder)</p>
+        <p>📞 +91 98765 43210 (Placeholder)</p>
+        <p>📸 Instagram: @aaradhyagold.demo</p>
+        <a id="footerWhatsApp" href="#" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Enquire on WhatsApp</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 Aaradhya Gold &amp; Jewels (Demo). All prices shown are DEMO values, not live gold rates.
+    </div>
+  </footer>
+
+  <!-- Product Details Modal -->
+  <div class="modal-backdrop hidden" id="productModal">
+    <div class="modal-card">
+      <button class="modal-close" id="closeModalBtn" aria-label="Close modal">✕</button>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Wishlist Drawer -->
+  <aside class="drawer hidden" id="wishlistDrawer">
+    <div class="drawer-head">
+      <h3>Your Wishlist</h3>
+      <button class="modal-close" id="closeWishlistBtn" aria-label="Close wishlist">✕</button>
+    </div>
+    <div class="drawer-body" id="wishlistItems"></div>
+  </aside>
+
+  <!-- Demo Cart Drawer -->
+  <aside class="drawer hidden" id="cartDrawer">
+    <div class="drawer-head">
+      <h3>Demo Shopping Bag</h3>
+      <button class="modal-close" id="closeCartBtn" aria-label="Close cart">✕</button>
+    </div>
+    <div class="drawer-body" id="cartItems"></div>
+    <div class="drawer-foot">
+      <div class="cart-total-row">
+        <span>Demo Total:</span>
+        <strong id="cartTotal">₹0</strong>
+      </div>
+      <p class="demo-disclaimer">Demo values only — not live gold rates.</p>
+      <button class="btn btn-primary btn-full" id="cartWhatsAppBtn">Enquire Bag on WhatsApp</button>
+    </div>
+  </aside>
+
+  <div class="drawer-backdrop hidden" id="drawerBackdrop"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
